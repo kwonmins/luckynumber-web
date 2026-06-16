@@ -1,0 +1,5 @@
+window.UNUM_WEB_CONFIG = {
+  SUPABASE_URL: "",
+  SUPABASE_ANON_KEY: "",
+  KAKAO_JS_KEY: ""
+};

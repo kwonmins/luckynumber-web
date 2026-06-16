@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>수리의 운세노트 Web</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-bg">
+      <section id="loginGate" class="login-gate">
+        <div class="login-card">
+          <span class="eyebrow">SURI NUMBER NOTE</span>
+          <h1>수리의 운세노트</h1>
+          <p>웹에서도 카카오 로그인 후 오늘의 운세와 프리미엄 책자를 계정별로 저장합니다.</p>
+          <button id="kakaoLoginButton" class="primary-button kakao">카카오로 로그인하고 시작하기</button>
+          <p id="loginStatus" class="status-text"></p>
+        </div>
+      </section>
+
+      <div id="appShell" class="app-shell hidden">
+        <header class="topbar">
+          <div>
+            <span class="eyebrow">SURI WEB</span>
+            <h1>수리의 운세노트</h1>
+          </div>
+          <div class="user-chip">
+            <img id="userAvatar" alt="" />
+            <span id="userName">카카오 사용자</span>
+            <button id="logoutButton" class="ghost-button">로그아웃</button>
+          </div>
+        </header>
+
+        <nav class="tabbar" aria-label="주요 메뉴">
+          <button class="tab active" data-view="home">오늘</button>
+          <button class="tab" data-view="premium">프리미엄</button>
+          <button class="tab" data-view="library">보관함</button>
+          <button class="tab" data-view="guide">사용법</button>
+        </nav>
+
+        <main>
+          <section id="homeView" class="view active">
+            <div class="hero">
+              <div>
+                <span class="eyebrow">오늘의 수리 리듬</span>
+                <h2>숫자는 점수가 아니라 오늘을 읽는 언어예요.</h2>
+                <p>생년월일을 입력하면 오늘 날짜와 조합해 매일 바뀌는 핵심수와 분야별 운세를 보여줍니다.</p>
+              </div>
+              <img src="./assets/suri_anim_numbers_hero.png" alt="숫자를 읽는 수리" />
+            </div>
+
+            <form id="birthForm" class="panel form-grid">
+              <label>연도<input id="birthYear" inputmode="numeric" maxlength="4" placeholder="1998" /></label>
+              <label>월<input id="birthMonth" inputmode="numeric" maxlength="2" placeholder="04" /></label>
+              <label>일<input id="birthDay" inputmode="numeric" maxlength="2" placeholder="15" /></label>
+              <button class="primary-button" type="submit">오늘 운세 보기</button>
+            </form>
+
+            <div id="dailyResult" class="daily-grid"></div>
+          </section>
+
+          <section id="premiumView" class="view">
+            <div class="section-heading">
+              <span class="eyebrow">PREMIUM BOOK</span>
+              <h2>상담소형 운세 책자 만들기</h2>
+              <p>모바일 앱의 책자 흐름을 웹용 카드 리더로 옮겼습니다. 생성된 책자는 웹 전용 DB에 저장됩니다.</p>
+            </div>
+            <form id="premiumForm" class="panel premium-form">
+              <label>상담 종류
+                <select id="premiumTopic">
+                  <option value="romance">연애</option>
+                  <option value="compatibility">궁합</option>
+                  <option value="career">일/진로</option>
+                  <option value="money">금전</option>
+                  <option value="self">나 자신</option>
+                </select>
+              </label>
+              <label>고민 내용
+                <textarea id="premiumConcern" rows="5" placeholder="지금 가장 답답한 고민을 한 문단으로 적어주세요."></textarea>
+              </label>
+              <button class="primary-button" type="submit">책자 생성하고 저장하기</button>
+            </form>
+          </section>
+
+          <section id="libraryView" class="view">
+            <div class="section-heading">
+              <span class="eyebrow">ARCHIVE</span>
+              <h2>내 웹 책자 보관함</h2>
+              <p>카카오 계정별로 저장됩니다. 처음 로그인한 사람은 빈 보관함으로 시작합니다.</p>
+            </div>
+            <div id="bookList" class="book-list"></div>
+          </section>
+
+          <section id="readerView" class="view">
+            <div class="reader-toolbar">
+              <button id="backToLibrary" class="ghost-button">← 보관함</button>
+              <div class="font-controls">
+                <button data-font="small">작게</button>
+                <button data-font="medium" class="active">보통</button>
+                <button data-font="large">크게</button>
+              </div>
+            </div>
+            <article id="reader" class="reader font-medium"></article>
+          </section>
+
+          <section id="guideView" class="view">
+            <div class="section-heading">
+              <span class="eyebrow">FIRST GUIDE</span>
+              <h2>처음 쓰는 사람을 위한 사용 설명서</h2>
+            </div>
+            <div class="guide-grid">
+              <div class="guide-card"><strong>1</strong><h3>오늘 운세</h3><p>생년월일을 넣으면 오늘 날짜 기준 핵심수와 분야별 운세가 매일 바뀝니다.</p></div>
+              <div class="guide-card"><strong>2</strong><h3>프리미엄 책자</h3><p>고민을 적고 상담 종류를 고르면 짧은 페이지 묶음의 책자로 저장됩니다.</p></div>
+              <div class="guide-card"><strong>3</strong><h3>스와이프 대신 버튼</h3><p>웹에서는 이전/다음 버튼으로 책장을 넘깁니다. 모바일 웹에서도 손쉽게 읽을 수 있게 했어요.</p></div>
+              <div class="guide-card"><strong>4</strong><h3>글자 크기</h3><p>작게/보통/크게를 누르면 책자 본문과 제목 크기가 즉시 바뀌고 저장됩니다.</p></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="./config.example.js"></script>
+    <script src="./config.local.js"></script>
+    <script src="https://developers.kakao.com/sdk/js/kakao.js"></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
